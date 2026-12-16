@@ -25,6 +25,14 @@ $groups = [
     ],
 ];
 
+// Hinweis bei Kopieren / Ausschneiden, wenn bloecks fehlt oder Kopieren & Einfügen dort aus ist
+if (!devModulesBloecksCopyPasteAvailable()) {
+    $bloecksHint = ' <span class="text-warning">' . rex_escape($addon->i18n('config_bloecks_missing')) . '</span>';
+    foreach (['cut', 'copy'] as $key) {
+        $groups[$addon->i18n('general_buttons_per_block')][$key][1] .= $bloecksHint;
+    }
+}
+
 $csrfToken = rex_csrf_token::factory('dev_modules_frontend_options');
 $message = '';
 

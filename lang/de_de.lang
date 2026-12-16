@@ -60,6 +60,7 @@ dev_modules_config_cut_note = Schneidet den Block aus, um ihn an anderer Stelle 
 dev_modules_config_copy_note = Kopiert den Block in die Zwischenablage (bloecks).
 dev_modules_config_status_note = Schaltet den Block online oder offline, ohne ihn zu löschen.
 dev_modules_config_delete_note = Löscht den Block nach einer Rückfrage.
+dev_modules_config_bloecks_missing = Aktuell ausgeblendet: benötigt bloecks ab 5.2.0 mit aktiviertem „Kopieren & Einfügen“.
 dev_modules_controller_invalid = Ungültige Anfrage oder Sitzung abgelaufen. Bitte Seite neu laden.
 
 # Benennung für die Addonrechte

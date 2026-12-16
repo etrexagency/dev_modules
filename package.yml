@@ -13,7 +13,12 @@ requires:
     version: ">=8.1"
   packages:
     structure/content: '>=2.0.0' # Slices, rex_article_content (Renderer)
-# bloecks ist optional: nur für die Buttons "Kopieren" / "Ausschneiden" (werden ohne bloecks ausgeblendet)
+
+# bloecks ist optional: nur für die Buttons "Kopieren" / "Ausschneiden" (ohne bloecks ausgeblendet).
+# Falls installiert, mindestens 5.2.0 (API rex-api-call=bloecks).
+conflicts:
+  packages:
+    bloecks: '<5.2.0'
 
 # Werte die mit `translate:` beginnen, werden anhand der Sprachdatei (lang/sprache.lang) übersetzt.
 # Der AddOn-Präfix (hier `dev_modules_`) kann weggelassen werden.

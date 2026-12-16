@@ -17,7 +17,7 @@
 - Session im Frontend nur noch bei vorhandenem Session-Cookie (Besucher erhalten kein Cookie)
 - DEV-Modus gibt nur Online-Blöcke aus, Status-Button schaltet korrekt um, Cache wird nach "LIVE überschreiben" geleert
 - Frontend Editor: Modulname links in der Leiste des Blocks, Buttons rechts
-- Abhängigkeiten: `developer` entfernt (nicht verwendet), `bloecks` optional (Kopieren/Ausschneiden werden ohne bloecks ausgeblendet), `structure/content` ergänzt
+- Abhängigkeiten: `developer` entfernt (nicht verwendet), `bloecks` optional (Kopieren/Ausschneiden nur mit bloecks >= 5.2.0 und aktiviertem „Kopieren & Einfügen“, sonst ausgeblendet mit Hinweis in den Einstellungen), `structure/content` ergänzt
 - LIVE / DEV Module: Statusmeldungen als Toast oben rechts (verschiebt die Tabelle nicht mehr)
 - PHP >= 8.1
 

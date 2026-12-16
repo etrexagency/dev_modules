@@ -92,6 +92,21 @@ if (!function_exists('devModulesMayUseOptionsMode')) {
     }
 }
 
+/**
+ * Kopieren / Ausschneiden über bloecks möglich: bloecks >= 5.2.0 installiert und dort "Kopieren & Einfügen"
+ * aktiviert (sonst gibt es im Backend keinen Einfügen-Button für den ausgeschnittenen Block).
+ */
+if (!function_exists('devModulesBloecksCopyPasteAvailable')) {
+    function devModulesBloecksCopyPasteAvailable(): bool
+    {
+        $bloecks = rex_addon::get('bloecks');
+
+        return $bloecks->isAvailable()
+            && rex_version::compare((string) $bloecks->getVersion(), '5.2.0', '>=')
+            && (bool) $bloecks->getConfig('enable_copy_paste', false);
+    }
+}
+
 /** Einfaches Recht wie publishSlice[] / moveSlice[] / bloecks[] - Admins haben alle */
 if (!function_exists('devModulesUserHasPerm')) {
     function devModulesUserHasPerm(string $perm): bool
@@ -288,7 +303,7 @@ if (!function_exists('getArticleContentWithFrontendOptions')) {
         $canPublish = $canEditArticle && devModulesUserHasPerm('publishSlice[]');
         $canMove = $canEditArticle && devModulesUserHasPerm('moveSlice[]');
         // bloecks ist optional (nur Kopieren / Ausschneiden)
-        $canBloecks = $canEditArticle && rex_addon::get('bloecks')->isAvailable()
+        $canBloecks = $canEditArticle && devModulesBloecksCopyPasteAvailable()
             && (devModulesUserHasPerm('bloecks[]') || devModulesUserHasPerm('bloecks[copy]'));
 
         // Module für "Block hinzufügen": nur Module, die der Benutzer verwenden darf, ohne DEV-Kopien

@@ -48,6 +48,7 @@ dev_modules_config_cut_note = Cuts the block to paste it elsewhere (bloecks).
 dev_modules_config_copy_note = Copies the block to the clipboard (bloecks).
 dev_modules_config_status_note = Switches the block online or offline without deleting it.
 dev_modules_config_delete_note = Deletes the block after a confirmation.
+dev_modules_config_bloecks_missing = Currently hidden: requires bloecks 5.2.0 or later with "Copy & paste" enabled.
 dev_modules_controller_invalid = Invalid request or session expired. Please reload the page.
 
 perm_general_dev_modules[] = Permissions for DEV Modules
