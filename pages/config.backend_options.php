@@ -36,6 +36,11 @@ foreach ($devModules as $entry) {
     }
 }
 
+// Info oberhalb der Tabelle, wenn bereinigt wurde (beim Laden der Seite, verschiebt also nichts nachträglich)
+if ($deleted > 0) {
+    echo rex_view::info($deleted . ' ungültige DEV-Zuordnung(en) bereinigt.');
+}
+
 // Ausgabe Tabelle
 echo '<table id="DevModulesTable" class="table table-striped">';
 echo '<tr>
@@ -57,7 +62,7 @@ $devIdsOnly = array_map('intval', array_values($mappedIds));
 
 foreach ($modules as $module) {
     $liveId   = (int) $module['id'];
-    $liveName = htmlspecialchars($module['name']);
+    $liveName = rex_escape($module['name']);
 
     // DEV Module nicht auflisten
     if (in_array($liveId, $devIdsOnly, true)) {
@@ -90,9 +95,9 @@ foreach ($modules as $module) {
 
     // Rechte Spalte
     if ($hasDev) {
-        $devName = htmlspecialchars($moduleNames[$devId] ?? '[DEV nicht gefunden]');
+        $devName = rex_escape($moduleNames[$devId] ?? '[DEV nicht gefunden]');
         echo '<td><a target="_blank" href="' . moduleEditUrl($devId) . '">' . $devId . '</a></td>';
-        echo '<td>' . $devName . '</td=>';
+        echo '<td>' . $devName . '</td>';
     } else if (!empty($devModules)) {
         echo '<td></td>';
         echo '<td></td>';
@@ -103,16 +108,11 @@ foreach ($modules as $module) {
 
 echo '</tbody></table>';
 
-// Info-Badge, wenn bereinigt wurde
-if ($deleted > 0) {
-    echo rex_view::info($deleted . ' ungültige DEV-Zuordnung(en) bereinigt.');
-}
 ?>
 
-<div id="responseWarning" class="alert alert-warning" hidden></div>
-<div id="responseSuccess" class="alert alert-success" hidden></div>
 
 <script>
-    // Pfad für die JS Files mitgeben, damit dev_modules_controller aufgerufen werden kann
-    let currentBasePath = "<?= rex_url::backendPage('dev_modules/controller') ?>";
+    // Pfad + CSRF-Token für den dev_modules_controller (POST)
+    var currentBasePath = <?= json_encode(rex_url::backendPage('dev_modules/controller', [], false), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+    var devModulesCsrf = <?= json_encode(rex_csrf_token::factory('dev_modules_controller')->getValue(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
 </script>

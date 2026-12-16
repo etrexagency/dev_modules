@@ -44,6 +44,24 @@ dev_modules_general_module = Modul
 dev_modules_general_site = Seite
 dev_modules_general_buttons = Buttons
 
+# Frontend Optionen: Erklärungen (Einstellungsseite)
+dev_modules_general_buttons_per_block = Buttons pro Block
+dev_modules_config_dev_mode = DEV-Modus umschalten
+dev_modules_config_saved = Einstellungen gespeichert.
+dev_modules_config_permission_note = Buttons erscheinen nur, wenn die Benutzerrolle die Aktion erlaubt.
+dev_modules_config_activate_note = Blendet angemeldeten Backend-Benutzern Bearbeiten-Buttons direkt auf der Website ein. Umschalten über den Pinsel-Button unten rechts oder mit <code>?options_mode=1</code> bzw. <code>?options_mode=0</code> in der URL.
+dev_modules_config_edit_page_note = Button, der die aktuelle Seite im Backend öffnet.
+dev_modules_config_adding_modules_note = Button zwischen den Blöcken, um an dieser Stelle ein neues Modul einzufügen.
+dev_modules_config_dev_mode_note = Nur für Admins. Zeigt auf der Website die DEV-Kopien der Module statt LIVE (<code>?dev_mode=1</code>). Besucher sehen immer LIVE.
+dev_modules_config_edit_note = Öffnet den Block im Backend zum Bearbeiten.
+dev_modules_config_move_up_note = Verschiebt den Block um eine Position nach oben.
+dev_modules_config_move_down_note = Verschiebt den Block um eine Position nach unten.
+dev_modules_config_cut_note = Schneidet den Block aus, um ihn an anderer Stelle einzufügen (bloecks).
+dev_modules_config_copy_note = Kopiert den Block in die Zwischenablage (bloecks).
+dev_modules_config_status_note = Schaltet den Block online oder offline, ohne ihn zu löschen.
+dev_modules_config_delete_note = Löscht den Block nach einer Rückfrage.
+dev_modules_controller_invalid = Ungültige Anfrage oder Sitzung abgelaufen. Bitte Seite neu laden.
+
 # Benennung für die Addonrechte
 # sichtbar innerhalb der REDAXO-Administration unter `Benutzer > Rollen > Allgemein`
 perm_general_dev_modules[] = Rechte für DEV Modules

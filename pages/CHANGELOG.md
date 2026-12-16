@@ -2,6 +2,25 @@
 
 ## Versionen
 
+### 1.2.0
+- Einstellungsseite "Frontend Optionen" neu aufgebaut (analog etx_builder > Frontend Editor): eine Zeile pro Option mit Erklärung
+- Neue Option "DEV-Modus umschalten" (Default: an)
+- Sicherheit: Verschieben/Status (`rex_api_dev_modules_go`) verlangt jetzt ein CSRF-Token, fehlender Token-Endpunkt `rex_api_dev_modules_csrf` ergänzt
+- Sicherheit: LIVE/DEV-Aktionen nur noch per POST mit CSRF-Token, DEV-ID wird gegen die Zuordnung geprüft
+- Sicherheit: DEV- und Optionsmodus nur für gültige Backend-Benutzer (DEV nur Admins), Buttons nach Benutzerrechten (Kategorie, Sprache, Module, publishSlice, moveSlice, bloecks)
+- Sicherheit: URLs der Modus-Buttons ohne Host-Header und escaped (XSS)
+- Sicherheit: Blöcke im DEV- und Optionsmodus werden über den REDAXO-Renderer ausgegeben (REX_VARs wie im Core escaped) - der eigene REX_VAR-Parser mit `eval` ist entfernt (PHP-Code-Injection und XSS über Block-Inhalte)
+- Sicherheit: Ohne gültiges Token zeigt Verschieben/Status eine Bestätigungsseite (nicht in fremde Seiten einbettbar) statt still auf die Startseite umzuleiten
+- Verschieben/Status: Token wird beim Laden an die Links gehängt (funktioniert auch mit Mittelklick / neuem Tab)
+- Eigene SVG-Icons statt Font Awesome (funktioniert auch auf Websites ohne Font Awesome)
+- CSS/JS im Frontend mit Cache-Busting (`?v=`)
+- Session im Frontend nur noch bei vorhandenem Session-Cookie (Besucher erhalten kein Cookie)
+- DEV-Modus gibt nur Online-Blöcke aus, Status-Button schaltet korrekt um, Cache wird nach "LIVE überschreiben" geleert
+- Frontend Editor: Modulname links in der Leiste des Blocks, Buttons rechts
+- Abhängigkeiten: `developer` entfernt (nicht verwendet), `bloecks` optional (Kopieren/Ausschneiden werden ohne bloecks ausgeblendet), `structure/content` ergänzt
+- LIVE / DEV Module: Statusmeldungen als Toast oben rechts (verschiebt die Tabelle nicht mehr)
+- PHP >= 8.1
+
 ### 1.1.3 - 1.1.4
 - Tab beim erneuten Öffnen nur dann neuladen, wenn Options Mode gesetzt ist
 - Schreibfehler behoben

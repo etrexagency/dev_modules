@@ -32,4 +32,22 @@ dev_modules_general_module = Module
 dev_modules_general_site = Page
 dev_modules_general_buttons = Buttons
 
+# Frontend options: explanations (settings page)
+dev_modules_general_buttons_per_block = Buttons per block
+dev_modules_config_dev_mode = Toggle DEV mode
+dev_modules_config_saved = Settings saved.
+dev_modules_config_permission_note = Buttons only appear if the user role allows the action.
+dev_modules_config_activate_note = Shows edit buttons directly on the website to logged-in backend users. Toggle via the brush button at the bottom right or with <code>?options_mode=1</code> / <code>?options_mode=0</code> in the URL.
+dev_modules_config_edit_page_note = Button that opens the current page in the backend.
+dev_modules_config_adding_modules_note = Button between the blocks to insert a new module at that position.
+dev_modules_config_dev_mode_note = Admins only. Shows the DEV copies of the modules on the website instead of LIVE (<code>?dev_mode=1</code>). Visitors always see LIVE.
+dev_modules_config_edit_note = Opens the block in the backend for editing.
+dev_modules_config_move_up_note = Moves the block up by one position.
+dev_modules_config_move_down_note = Moves the block down by one position.
+dev_modules_config_cut_note = Cuts the block to paste it elsewhere (bloecks).
+dev_modules_config_copy_note = Copies the block to the clipboard (bloecks).
+dev_modules_config_status_note = Switches the block online or offline without deleting it.
+dev_modules_config_delete_note = Deletes the block after a confirmation.
+dev_modules_controller_invalid = Invalid request or session expired. Please reload the page.
+
 perm_general_dev_modules[] = Permissions for DEV Modules

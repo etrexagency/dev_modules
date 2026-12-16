@@ -3,17 +3,17 @@
 # Alle hier gesetzten Werte können über `$addon->getProperty($key)` abgefragt werden
 
 package: dev_modules # Pflichtfeld
-version: "1.1.4" # Pflichtfeld
+version: "1.2.0" # Pflichtfeld
 author: etrex GmbH # Pflichtfeld für FOR-AddOns
 supportpage: https://etrex.ch # Github-Adresse des AddOns
 
 requires:
   redaxo: ">=5.15.0"
   php:
-    version: ">=7"
+    version: ">=8.1"
   packages:
-    developer: '>=3.6.0'
-    bloecks: '>=5.2.0'
+    structure/content: '>=2.0.0' # Slices, rex_article_content (Renderer)
+# bloecks ist optional: nur für die Buttons "Kopieren" / "Ausschneiden" (werden ohne bloecks ausgeblendet)
 
 # Werte die mit `translate:` beginnen, werden anhand der Sprachdatei (lang/sprache.lang) übersetzt.
 # Der AddOn-Präfix (hier `dev_modules_`) kann weggelassen werden.

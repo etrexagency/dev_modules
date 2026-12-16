@@ -3,10 +3,23 @@ function addModuleToCurrentPosition (slice_add_pos, sliceId, clang, articleId) {
     const dropdown = document.getElementById("moduleDropdown");
     const ctype = 1;
 
-    dropdown.addEventListener("change", function() {
-        console.log(this.value);
-        window.open("/redaxo/index.php?page=content/edit&article_id=" + articleId + "&clang=" + clang + "&ctype=" + ctype + "&slice_id=" + sliceId + "&function=add&module_id=" + this.value + "#slice-add-pos-" + slice_add_pos + "", "_self")
-    });
+    if (!dropdown) return;
+
+    // onchange statt addEventListener: sonst sammelt jeder Klick einen weiteren Listener (alte Position)
+    dropdown.onchange = function() {
+        const moduleId = parseInt(this.value, 10);
+        if (!moduleId) return;
+        const params = new URLSearchParams({
+            page: 'content/edit',
+            article_id: String(parseInt(articleId, 10)),
+            clang: String(parseInt(clang, 10)),
+            ctype: String(ctype),
+            slice_id: String(parseInt(sliceId, 10)),
+            function: 'add',
+            module_id: String(moduleId)
+        });
+        window.open('/redaxo/index.php?' + params.toString() + '#slice-add-pos-' + parseInt(slice_add_pos, 10), '_self');
+    };
  }
 
 // nur aktivieren, wenn <html data-dev> vorhanden ist
@@ -138,32 +151,51 @@ if (document.documentElement.hasAttribute('data-dev') && !window.__visReloadBoun
       });
   }
 
-  document.addEventListener('click', async (e) => {
-    const a = e.target.closest('a[data-dev-action]');
-    if (!a) return;
+  function withToken(href, token) {
+    const url = new URL(href, location.origin);
+    url.searchParams.set('_csrf_token', token);
+    return url.toString();
+  }
 
-    // Wir übernehmen das Öffnen des Tabs
+  // Token direkt nach dem Laden an alle Verschieben-/Status-Links hängen: dann funktionieren sie
+  // wie normale Links (auch Mittelklick / "In neuem Tab öffnen"), ohne Popup-Blocker-Probleme.
+  function applyTokens() {
+    const links = document.querySelectorAll('a[data-dev-action]');
+    if (!links.length) return;
+    getTokens().then(t => {
+      links.forEach(a => a.setAttribute('href', withToken(a.getAttribute('href'), t.dev_modules_go)));
+    }).catch(() => {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTokens);
+  } else {
+    applyTokens();
+  }
+
+  // Fallback, falls das Token beim Klick noch nicht im Link ist. Capture-Phase, damit Scripts der
+  // Website den Klick nicht vorher abfangen.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-dev-action]');
+    if (!a || a.getAttribute('href').includes('_csrf_token=')) return;
+
     e.preventDefault();
     e.stopPropagation();
 
-    try {
-      const t = await getTokens();
-      const url = new URL(a.getAttribute('href'), location.origin);
-      const action = a.dataset.devAction;
+    // Tab synchron (noch im Klick) öffnen, sonst blockiert der Popup-Blocker nach dem await
+    const win = window.open('about:blank', '_blank');
+    if (win) win.opener = null;
 
-      if (action === 'move') {
-        url.searchParams.set('_csrf_token', t.content_move_slice);
-      } else if (action === 'status') {
-        url.searchParams.set('_csrf_token', t.content_slice_status);
-      }
-
-      // optional: kleiner Toast vor dem Öffnen
-      // showToast(`${action === 'move' ? 'Verschiebe' : 'Schalte Status um'}…`);
-
-      window.open(url.toString(), '_blank', 'noopener'); // neuer Tab
-    } catch (err) {
-      alert('CSRF-Token konnte nicht geladen werden (eingeloggt?).');
-    }
-  });
+    getTokens().then(t => {
+      const url = withToken(a.getAttribute('href'), t.dev_modules_go);
+      a.setAttribute('href', url);
+      if (win) win.location.href = url;
+      else location.href = url;
+    }).catch(() => {
+      // ohne Token zeigt das Backend eine Bestätigungsseite (rex_api_dev_modules_go)
+      if (win) win.location.href = a.href;
+      else location.href = a.href;
+    });
+  }, true);
 })();
 

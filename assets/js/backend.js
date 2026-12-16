@@ -15,19 +15,52 @@ https://redaxo.org/doku/master/addon-assets
     $(document).on('rex:ready', function (event, container) {
    
 
-        // Message anzeigen
-        function showMessage(type, msg) {
-            const el = type === 'success' ?
-                document.getElementById('responseSuccess') :
-                document.getElementById('responseWarning');
-            if (!el) return;
-            el.textContent = msg; // keine innerHTML -> sicherer
-            el.hidden = false; // hidden-Attribut entfernen
+        // POST an den Controller (mit CSRF-Token)
+        function callController(params) {
+            const body = new URLSearchParams(Object.assign({ _csrf_token: devModulesCsrf }, params));
+            return fetch(currentBasePath, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+                body: body
+            }).then(res => res.json())
+              .catch(() => ({ success: false, message: 'Netzwerkfehler oder ungültige Antwort. Bitte Seite neu laden.' }));
+        }
 
-            // Message wieder ausblenden
-            setTimeout(() => {
-                el.hidden = true;
-            }, 4500);
+        // Toast anzeigen: schwebt fixiert oben rechts über dem Inhalt (verschiebt nichts).
+        // Nutzt die Bootstrap-Alert-Klassen des REDAXO-Backends, sieht also aus wie rex_view::success() & Co.
+        function showMessage(type, msg) {
+            let box = document.getElementById('dev-modules-toasts');
+            if (!box) {
+                box = document.createElement('div');
+                box.id = 'dev-modules-toasts';
+                box.setAttribute('aria-live', 'polite');
+                document.body.appendChild(box);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'alert alert-' + ({ success: 'success', warning: 'warning', danger: 'danger' }[type] || 'info') + ' dev-modules-toast';
+            toast.setAttribute('role', type === 'success' ? 'status' : 'alert');
+
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.className = 'close';
+            close.setAttribute('aria-label', 'Schliessen');
+            close.textContent = '\u00d7';
+
+            const text = document.createElement('span');
+            text.textContent = msg; // kein innerHTML -> sicher
+
+            toast.append(close, text);
+            box.appendChild(toast);
+
+            const hide = () => {
+                toast.classList.add('is-hiding');
+                setTimeout(() => toast.remove(), 300);
+            };
+            close.addEventListener('click', hide);
+            // Erfolg verschwindet von selbst, Warnungen/Fehler etwas länger
+            setTimeout(hide, type === 'success' ? 4500 : 8000);
         }
 
         // Vor dem Neuladen die Message in die Session schreiben
@@ -54,10 +87,7 @@ https://redaxo.org/doku/master/addon-assets
             document.querySelectorAll('.js-create').forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     let id = this.dataset.id;
-                    fetch(currentBasePath + '&func=createDevModule&module_id=' + id, {
-                            credentials: 'same-origin'
-                        })
-                        .then(res => res.json())
+                    callController({ func: 'createDevModule', module_id: id })
                         .then(data => {
                             if (data.success) {
                                 messageAfterReload('success', data.message);
@@ -75,10 +105,7 @@ https://redaxo.org/doku/master/addon-assets
                     let id = this.dataset.id;
                     let dev_id = this.dataset.dev;
                     if (window.confirm("DEV Modul ("+dev_id+") wirklich löschen?")) {
-                        fetch(currentBasePath + '&func=deleteDevModule&module_id=' + id + '&dev_module_id=' + dev_id, {
-                            credentials: 'same-origin'
-                        })
-                        .then(res => res.json())
+                        callController({ func: 'deleteDevModule', module_id: id, dev_module_id: dev_id })
                         .then(data => {
                             if (data.success) {
                                 messageAfterReload('success', data.message);
@@ -97,10 +124,7 @@ https://redaxo.org/doku/master/addon-assets
                     let id = this.dataset.id;
                     let dev_id = this.dataset.dev;
                     if (window.confirm("LIVE Modul ("+id+") wirklich mit DEV Modul ("+dev_id+") überschreiben?")) {
-                        fetch(currentBasePath + '&func=overwriteModule&module_id=' + id + '&dev_module_id=' + dev_id, {
-                            credentials: 'same-origin'
-                        })
-                        .then(res => res.json())
+                        callController({ func: 'overwriteModule', module_id: id, dev_module_id: dev_id })
                         .then(data => {
                             if (data.success) {
                                 messageAfterReload('success', data.message);

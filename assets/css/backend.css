@@ -20,3 +20,39 @@ https://redaxo.org/doku/master/addon-assets
 #DevModulesTable .btn {
     width: 100%;
 }
+
+/* Toasts (showMessage in backend.js): fixiert oben rechts, unter der REDAXO-Navigationsleiste */
+#dev-modules-toasts {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    z-index: 1060;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 380px;
+    max-width: calc(100vw - 40px);
+    pointer-events: none;
+}
+
+#dev-modules-toasts .dev-modules-toast {
+    margin: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+    animation: dev-modules-toast-in 0.2s ease-out;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#dev-modules-toasts .dev-modules-toast.is-hiding {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+#dev-modules-toasts .dev-modules-toast .close {
+    margin-left: 10px;
+}
+
+@keyframes dev-modules-toast-in {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: none; }
+}
