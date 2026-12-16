@@ -2,6 +2,12 @@
 
 ## Versionen
 
+### 1.2.1
+- Frontend Editor: Leiste pro Block mit Modulname links, „Block hinzufügen“ (oberhalb) in der Mitte und Aktionen rechts; am Seitenende ein eigener Button „Block hinzufügen“ im Seitenfluss
+- Frontend Editor: Leiste erscheint nur beim Block, über dem die Maus wirklich steht (auch bei Modulen mit nicht geschlossenem HTML, die Blöcke verschachteln)
+- Frontend Editor: Online-Blöcke werden im Frontend-Kontext gerendert (wie die normale Ausgabe)
+- Frontend Editor: Seiten-Buttons erscheinen nur noch einmal (nicht mehr zusätzlich in Modulen, die `</body>` enthalten oder HTML nachladen)
+
 ### 1.2.0
 - Einstellungsseite "Frontend Optionen" neu aufgebaut (analog etx_builder > Frontend Editor): eine Zeile pro Option mit Erklärung
 - Neue Option "DEV-Modus umschalten" (Default: an)

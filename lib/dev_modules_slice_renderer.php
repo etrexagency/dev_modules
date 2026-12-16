@@ -24,20 +24,23 @@ class dev_modules_slice_renderer extends rex_article_content
     /** Online-Slices eines ctype, wie die normale Ausgabe */
     public function renderCtype(int $ctype): string
     {
-        $this->setMode('');
+        $this->setMode('view');
 
         return $this->getArticle($ctype);
     }
 
-    /** Ein Slice, auch offline (Optionsmodus zeigt sie als offline markiert) */
-    public function renderSlice(int $sliceId): string
+    /**
+     * Ein Slice. Online-Slices im Frontend-Kontext (wie die normale Ausgabe); offline-Slices brauchen
+     * den edit-Modus, sonst filtert REDAXO sie weg (Optionsmodus zeigt sie als offline markiert).
+     */
+    public function renderSlice(int $sliceId, bool $online = true): string
     {
-        $this->setMode('edit');
+        $this->setMode($online ? 'view' : 'edit');
 
         try {
             return (string) $this->getSlice($sliceId);
         } finally {
-            $this->setMode('');
+            $this->setMode('view');
         }
     }
 

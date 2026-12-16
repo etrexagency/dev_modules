@@ -74,40 +74,64 @@ https://redaxo.org/doku/master/addon-assets
   font-family: arial;
 }
 
+/* "Block hinzufügen" am Ende der Seite: im Seitenfluss, gestrichelt in der Akzentfarbe */
 .rex-add-module {
   display: flex;
-  width: 100%;
-  height: 2px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: #324050;
-  color: #fff;
-  z-index: 999999;
-  opacity: 1;
-  transition: 0.15s all ease-in-out;
+  gap: 8px;
+  width: calc(100% - 30px);
+  margin: 20px auto;
+  padding: 14px;
+  border: 2px dashed #4b9ad9;
+  border-radius: 6px;
+  background: rgba(75, 154, 217, 0.06);
+  color: #2f7fc1;
+  font: 600 14px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
   cursor: pointer;
-  position: absolute;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 10px;
-  padding: 8px 3px;
-  line-height: 1;
+  transition: 0.15s all ease-in-out;
+}
+
+.rex-add-module:hover,
+.rex-add-module:focus-visible {
+  background: #4b9ad9;
+  border-style: solid;
+  color: #fff;
+}
+
+/* "Block hinzufügen" in der Leiste: Pille in der Akzentfarbe, klar getrennt von den Aktionen */
+.rex-slice-add {
+  display: flex;
+  justify-content: center;
+}
+
+.rex-add-module-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 12px;
   border: 0;
-}
-.rex-add-module:first-of-type {
-  margin-top: 8px;
+  border-radius: 999px;
+  background: #4b9ad9;
+  color: #fff;
+  font: 600 12px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.15s all ease-in-out;
 }
 
-.rex-add-module:hover {
-  background-color: #4b9ad9;
+.rex-add-module-inline:hover,
+.rex-add-module-inline:focus-visible {
+  background: #6fb1e6;
 }
 
-.rex-add-module:before {
-  content: "";
-  width: 100%;
-  height: 2px;
-  position: absolute;
+.rex-add-module-inline .dev-modules-icon,
+.rex-add-module .dev-modules-icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
 }
 
 .rex-slice-wrapper.rex-offline {
@@ -121,26 +145,31 @@ https://redaxo.org/doku/master/addon-assets
   transition: 0.15s all ease-in-out;
 }
 
-.rex-slice-wrapper:hover {
+/* Aktiver Block: per JS (.is-active, nach den echten Abmessungen des Wrappers). :hover nur als
+   Fallback ohne JS - :hover greift auch, wenn Inhalte eines Moduls in den Nachbarblock hineinragen. */
+html:not(.dev-modules-js) .rex-slice-wrapper:hover,
+.rex-slice-wrapper.is-active {
   opacity: 1;
   border-color: #324050;
-  opacity: 1;
 }
 
-.rex-slice-wrapper:hover .rex-slice-bar {
+/* ">" statt Leerzeichen: nur die eigene Leiste. Schliesst ein Modul ein Element nicht (z.B. offenes <div>),
+   verschachtelt der Browser den nächsten Block im vorherigen - sonst erschiene dessen Leiste mit. */
+html:not(.dev-modules-js) .rex-slice-wrapper:hover > .rex-slice-bar,
+.rex-slice-wrapper.is-active > .rex-slice-bar {
   pointer-events: all;
   opacity: 1;
 }
 
 /* Leiste oben im Block: Modulname links, Buttons rechts */
-.rex-slice-wrapper .rex-slice-bar {
+.rex-slice-wrapper > .rex-slice-bar {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 15px;
   z-index: 999999;
   background-color: #324050;
@@ -162,9 +191,15 @@ https://redaxo.org/doku/master/addon-assets
 .rex-slice-wrapper .rex-slice-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 15px;
-  flex-shrink: 0;
-  margin-left: auto;
+}
+
+/* schmale Bildschirme: nur das Plus-Icon in der Leiste */
+@media (max-width: 767px) {
+  .rex-add-module-inline span {
+    display: none;
+  }
 }
 
 .rex-slice-wrapper .rex-slice-actions a {
@@ -204,8 +239,7 @@ https://redaxo.org/doku/master/addon-assets
 
 /* Eigene SVG-Icons (devModulesIcon) - gegen Styles der Website absichern */
 .rex-page-actions .dev-modules-icon,
-.rex-slice-actions .dev-modules-icon,
-.rex-add-module .dev-modules-icon {
+.rex-slice-actions .dev-modules-icon {
   display: inline-block;
   width: 1.25rem;
   height: 1.25rem;
@@ -216,9 +250,4 @@ https://redaxo.org/doku/master/addon-assets
   fill: none;
   stroke: currentColor;
   pointer-events: none;
-}
-
-.rex-add-module .dev-modules-icon {
-  width: 1em;
-  height: 1em;
 }

@@ -269,7 +269,7 @@ if (!function_exists('render_slice_with_module')) {
             $moduleId !== $originId ? [$originId => $moduleId] : []
         );
 
-        return $renderer->renderSlice((int) $slice->getId());
+        return $renderer->renderSlice((int) $slice->getId(), 1 === (int) $slice->getValue('status'));
     }
 }
 
@@ -343,9 +343,10 @@ if (!function_exists('getArticleContentWithFrontendOptions')) {
             $base = 'article_id=' . $articleId . '&slice_id=' . $sliceId . '&clang=' . $clang . '&ctype=' . $ctype;
             $buttons = '';
 
-            if ($canAddModule) {
-                $html .= '<button class="rex-add-module" popovertarget="rex-add-module-popup" onclick="addModuleToCurrentPosition(' . $index . ', ' . $sliceId . ', ' . $clang . ', ' . $articleId . ')">' . devModulesIcon('plus') . ' ' . $addLabel . '</button>';
-            }
+            // "Block hinzufügen" in der Leiste (Mitte): fügt oberhalb dieses Blocks ein
+            $addButton = $canAddModule
+                ? '<button type="button" class="rex-add-module-inline" title="' . rex_escape($addon->i18n('config_add_above')) . '" popovertarget="rex-add-module-popup" onclick="addModuleToCurrentPosition(' . $index . ', ' . $sliceId . ', ' . $clang . ', ' . $articleId . ')">' . devModulesIcon('plus') . '<span>' . $addLabel . '</span></button>'
+                : '';
 
             if ($canEditArticle) {
                 $buttons .= '<a target="_blank" title="' . rex_escape($addon->i18n('config_show')) . '" href="' . rex_escape('/redaxo/index.php?page=content/edit&article_id=' . $articleId . '&clang=' . $clang . '#slice' . $sliceId) . '" class="btn btn-open">' . devModulesIcon('external') . '</a>';
@@ -381,18 +382,21 @@ if (!function_exists('getArticleContentWithFrontendOptions')) {
             $html .= '<div class="rex-slice-wrapper ' . $statusCl . '" data-id="' . $sliceId . '">';
             // Leiste oben: Modulname links, Buttons rechts
             $moduleName = isset($moduleNames[$moduleId]) ? rex_i18n::translate((string) $moduleNames[$moduleId]) : '#' . $moduleId;
+            // Leiste: Modulname links | Block hinzufügen Mitte | Aktionen rechts
             $html .= '<div class="rex-slice-bar">'
                 . '<span class="rex-slice-name" title="' . rex_escape($moduleName . ' (ID ' . $moduleId . ')') . '">' . rex_escape($moduleName) . '</span>'
-                . ('' !== $buttons ? '<div class="rex-slice-actions">' . $buttons . '</div>' : '')
+                . '<div class="rex-slice-add">' . $addButton . '</div>'
+                . '<div class="rex-slice-actions">' . $buttons . '</div>'
                 . '</div>';
-            $html .= $renderer->renderSlice($sliceId);
+            $html .= $renderer->renderSlice($sliceId, 1 === $status);
             $html .= '</div>';
             ++$index;
         }
 
         // Letzter "Block hinzufügen"-Button + Auswahl
         if ($canAddModule) {
-            $html .= '<button class="rex-add-module" popovertarget="rex-add-module-popup" onclick="addModuleToCurrentPosition(' . $index . ', -1, ' . $clang . ', ' . $articleId . ')">' . devModulesIcon('plus') . ' ' . $addLabel . '</button>';
+            // Am Ende der Seite: eigener Button im Seitenfluss (nicht schwebend)
+            $html .= '<button type="button" class="rex-add-module" title="' . rex_escape($addon->i18n('config_add_end')) . '" popovertarget="rex-add-module-popup" onclick="addModuleToCurrentPosition(' . $index . ', -1, ' . $clang . ', ' . $articleId . ')">' . devModulesIcon('plus') . '<span>' . $addLabel . '</span></button>';
             $html .= '<div popover id="rex-add-module-popup"><select name="module_id" id="moduleDropdown">'
                 . '<option value="">' . rex_escape($addon->i18n('config_choose_module')) . '</option>';
             foreach ($modules as $module) {

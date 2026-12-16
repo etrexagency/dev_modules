@@ -199,3 +199,88 @@ if (document.documentElement.hasAttribute('data-dev') && !window.__visReloadBoun
   }, true);
 })();
 
+// Aktiven Block bestimmen: nach den Abmessungen der .rex-slice-wrapper selbst, nicht per :hover.
+// :hover würde auch greifen, wenn Inhalte eines Moduls (negative Margins, Overlays, Anker) über
+// den Nachbarblock ragen - dann wären zwei Leisten sichtbar bzw. die falsche.
+(() => {
+  if (window.__devModulesActiveSliceBound) return;
+  window.__devModulesActiveSliceBound = true;
+  document.documentElement.classList.add('dev-modules-js');
+
+  let active = null;
+  let x = -1;
+  let y = -1;
+  let frame = 0;
+
+  function setActive(el) {
+    if (el === active) return;
+    if (active) active.classList.remove('is-active');
+    if (el) el.classList.add('is-active');
+    active = el;
+  }
+
+  function update() {
+    frame = 0;
+    let best = null;
+    let bestArea = Infinity;
+
+    document.querySelectorAll('.rex-slice-wrapper').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+        // bei Überschneidung (verschachtelt) der kleinste = innerste Block
+        const area = r.width * r.height;
+        if (area < bestArea) {
+          best = el;
+          bestArea = area;
+        }
+      }
+    });
+
+    setActive(best);
+  }
+
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  document.addEventListener('mousemove', (e) => {
+    x = e.clientX;
+    y = e.clientY;
+    schedule();
+  }, { passive: true });
+
+  // beim Scrollen wandert der Block unter der stehenden Maus
+  window.addEventListener('scroll', schedule, { passive: true });
+
+  // Maus verlässt das Fenster -> keine Leiste
+  document.documentElement.addEventListener('mouseleave', () => {
+    x = y = -1;
+    setActive(null);
+  });
+})();
+
+// Seiten-Buttons (Seite bearbeiten / Optionsmodus / DEV-Modus) genau einmal, direkt im <body>:
+// landet die Leiste durch nachgeladenes HTML (Ajax, Seitenübergänge) ein zweites Mal im Inhalt, oder
+// liegt sie in einem Element mit transform (dann wirkt position: fixed nicht), wird das korrigiert.
+(() => {
+  function fixPageActions() {
+    const bars = [...document.querySelectorAll('.rex-page-actions')];
+    if (!bars.length) return;
+    const keep = bars.find((el) => el.parentElement === document.body) || bars[bars.length - 1];
+    bars.forEach((el) => { if (el !== keep) el.remove(); });
+    if (keep.parentElement !== document.body) document.body.appendChild(keep);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixPageActions);
+  } else {
+    fixPageActions();
+  }
+
+  // später eingefügtes HTML (z. B. per Ajax nachgeladene Inhalte)
+  new MutationObserver((mutations) => {
+    if (mutations.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches('.rex-page-actions') || n.querySelector('.rex-page-actions'))))) {
+      fixPageActions();
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();

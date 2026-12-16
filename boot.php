@@ -47,26 +47,28 @@ if (rex::isFrontend() && devModulesMayUseOptionsMode()) {
     rex_extension::register('OUTPUT_FILTER', static function (rex_extension_point $ep) use ($addon) {
         $html = $ep->getSubject();
 
-        if (str_contains($html, '</head>') && !str_contains($html, $addon->getAssetsUrl('css/frontend.css'))) {
+        // Jeweils nur EIN Vorkommen ersetzen: "</head>", "</body>" oder "<html" können auch in Modulinhalten
+        // vorkommen (iframe srcdoc, JS-Strings, eingebettetes HTML) - str_replace würde dort ebenfalls einfügen.
+
+        // Assets vor dem ersten </head>
+        $pos = stripos($html, '</head>');
+        if (false !== $pos && !str_contains($html, $addon->getAssetsUrl('css/frontend.css'))) {
             // ?v=<Änderungszeit>: Browser laden nach einem Update sicher die neue Version
             $asset = static fn (string $file): string => rex_escape($addon->getAssetsUrl($file) . '?v=' . (int) @filemtime($addon->getAssetsPath($file)));
-            $html = str_replace('</head>', PHP_EOL
+            $html = substr_replace($html, PHP_EOL
                 . '<link rel="stylesheet" href="' . $asset('css/frontend.css') . '">' . PHP_EOL
-                . '<script src="' . $asset('js/frontend.js') . '"></script>' . PHP_EOL
-                . '</head>', $html);
+                . '<script src="' . $asset('js/frontend.js') . '"></script>' . PHP_EOL, $pos, 0);
         }
 
-        if (str_contains($html, '</body>')) {
-            $html = str_replace('</body>', showDevModulesButtons(rex_article::getCurrentId()) . '</body>', $html);
+        // Seiten-Buttons vor dem letzten </body> (= das echte Ende des Dokuments)
+        $pos = strripos($html, '</body>');
+        if (false !== $pos) {
+            $html = substr_replace($html, showDevModulesButtons(rex_article::getCurrentId()), $pos, 0);
         }
 
-        if (str_contains($html, '<html')) {
-            $attrs = 'data-dev';
-            if (devModulesSessionFlag('dev_modules.optionsMode')) {
-                $attrs .= ' data-options-mode';
-            }
-            $html = str_replace('<html', '<html ' . $attrs, $html);
-        }
+        // data-Attribute nur am ersten <html>-Tag
+        $attrs = 'data-dev' . (devModulesSessionFlag('dev_modules.optionsMode') ? ' data-options-mode' : '');
+        $html = (string) preg_replace('/<html(?=[\s>])/i', '<html ' . $attrs, $html, 1);
 
         $ep->setSubject($html);
     });
