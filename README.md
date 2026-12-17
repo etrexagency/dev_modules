@@ -12,7 +12,10 @@ DEV Modules facilitates the secure development and testing of REDAXO modules dur
 - Overwrite LIVE with DEV: transfers the current DEV status to the LIVE module.
 - Delete DEV copy: removes the DEV variant and its assignment.
 
-<img width="983" height="742" alt="image" src="https://github.com/user-attachments/assets/5e90afe5-9003-4164-bc88-aeebfe00d05b" />
+<img width="1744" height="1126" alt="image" src="https://github.com/user-attachments/assets/96fcb7e4-02de-44c9-a983-ae5ec6e241e7" />
+
+
+
 
 ### Frontend options (WYSIWYG tools)
 
@@ -26,7 +29,8 @@ Helpful controls can be displayed in the frontend—only for logged-in REDAXO us
 - Add block between existing modules
 - DEV Mode: Renders the DEV copies in the frontend instead of the LIVE modules. Ideal for testing new outputs without affecting live visitors.
 
-<img width="975" height="879" alt="image" src="https://github.com/user-attachments/assets/561d0a5b-586d-4f79-bfad-d2dca8620a2e" />
+<img width="1738" height="1044" alt="image" src="https://github.com/user-attachments/assets/c5741f4b-4fc5-4949-a1b8-fffa1b1e7a3b" />
+
 
 #### Frontend Options active in Settings (shows the buttons below when signes in: edit page, options Mode und DEV Mode)
 
@@ -34,15 +38,19 @@ Helpful controls can be displayed in the frontend—only for logged-in REDAXO us
 
 #### Frontend Options: Options Mode active (shows options based on addon settings)
 
-<img width="1259" height="1198" alt="image" src="https://github.com/user-attachments/assets/91f432d6-f70a-4c66-b3b8-e519d283b1cd" />
+<img width="2015" height="1158" alt="image" src="https://github.com/user-attachments/assets/9c012bdc-6503-47f4-92cf-c28e97e42f63" />
+
 
 #### Frontend Options: Options Mode - Add block
 
-<img width="1263" height="1198" alt="image" src="https://github.com/user-attachments/assets/b3965102-00a2-4916-8963-e2472e6353b8" />
+<img width="2020" height="982" alt="image" src="https://github.com/user-attachments/assets/7e38ad98-301c-4872-982b-e9366f907c23" />
+
+##### Add block below all blocks
+<img width="2011" height="110" alt="image" src="https://github.com/user-attachments/assets/1c498902-a2b8-41d9-a50c-fad11dd82ba5" />
+
 
 #### Frontend Options: DEV Mode active (shows linked DEV modules instead of the LIVE ones created in the addon settings)
-
-<img width="1267" height="1195" alt="image" src="https://github.com/user-attachments/assets/5e47ee6c-e7e9-43c9-b765-0d159fd3420e" />
+<img width="1292" height="1217" alt="image" src="https://github.com/user-attachments/assets/6cc04515-3034-472e-93d9-4ae27a0a693e" />
 
 
 ### Settings
